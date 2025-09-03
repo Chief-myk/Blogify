@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('./partials/head') %>
+
+    <head>
+        <title>
+            <%= blog.Title %> | Blogify
+        </title>
+    </head>
+
+    <body class="bg-light">
+        <!-- Navbar -->
+        <%- include('./partials/nav') %>
+
+            <!-- Blog Content -->
+            <main class="container my-5">
+                <div class="row g-5">
+                    <!-- Blog Content -->
+                    <div class="col-lg-8">
+                        <h1 class="display-5 fw-bold mb-3">
+                            <%= blog.Title %>
+                        </h1>
+                        <p class="text-muted">Published on <%= blog.createdAt.toDateString() %>
+                        </p>
+
+                        <div class="mb-4">
+                            <img src="<%= blog.CoverImageUrl %>" alt="<%= blog.Title %>"
+                                class="img-fluid rounded shadow-sm"
+                                style="object-fit: cover; width: 100%; max-width: 700px;">
+                        </div>
+
+                        <article class="fs-5 lh-lg" style="text-align: justify;">
+                            <%= blog.Description %>
+                        </article>
+
+                        <!-- Replace the author section with this -->
+                        <div class="mt-5 mb-4">
+                            <h3 class="fw-bold mb-3">📝 Created By</h3>
+                            <div class="d-flex align-items-center">
+                                <img src="<%= blog.createdBy && blog.createdBy.profileImageUrl ? blog.createdBy.profileImageUrl : '/images/user.png' %>"
+                                    alt="<%= blog.createdBy && blog.createdBy.fullName ? blog.createdBy.fullName : 'Unknown Author' %>"
+                                    class="rounded-circle me-3" width="60" height="60">
+                                <div>
+                                    <p class="mb-0 fw-semibold">
+                                        <%= blog.createdBy && blog.createdBy.fullName ? blog.createdBy.fullName
+                                            : 'Unknown Author' %>
+                                    </p>
+                                    <small class="text-muted">
+                                        <%= blog.createdBy && blog.createdBy.email ? blog.createdBy.email : 'No email'
+                                            %>
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fix comments display -->
+                        <div>
+                            <h1>Comments (<%= comments.length %>)</h1>
+                            <% if (locals.user) { %>
+                                <form action="/blog/comment/<%= blog._id %>" method="POST">
+                                    <div class="mb-3">
+                                        <label for="comment" class="form-label">Add a comment:</label>
+                                        <textarea class="form-control" id="comment" name="content" rows="3"
+                                            required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Submit</button>
+                                </form>
+                                <% } %>
+
+                                    <div class="mt-4">
+                                        <% comments.forEach(comment=> { %>
+                                            <div class="card mb-3">
+                                                <div class="card-body">
+                                                    <div class="d-flex align-items-center mb-2">
+                                                        <img src="<%= comment.createdBy && comment.createdBy.profileImageUrl ? comment.createdBy.profileImageUrl : '/images/user.png' %>"
+                                                            alt="<%= comment.createdBy && comment.createdBy.fullName ? comment.createdBy.fullName : 'Unknown' %>"
+                                                            class="rounded-circle me-3" width="40" height="40">
+                                                        <strong>
+                                                            <%= comment.createdBy && comment.createdBy.fullName ?
+                                                                comment.createdBy.fullName : 'Unknown User' %>
+                                                        </strong>
+                                                    </div>
+                                                    <p class="card-text">
+                                                        <%= comment.content %>
+                                                    </p>
+                                                    <small class="text-muted">
+                                                        <%= comment.createdAt.toDateString() %>
+                                                    </small>
+                                                </div>
+                                            </div>
+                                            <% }) %>
+                                    </div>
+                        </div>
+
+                        <!-- Debug information - remove this after testing -->
+                        <!-- <div class="alert alert-info mt-3">
+                            <strong>Debug Info:</strong><br>
+                            Blog ID: <%= blog._id %><br>
+                            Created By ID: <%= blog.createdBy ? (typeof blog.createdBy === 'object' ? blog.createdBy._id : blog.createdBy) : 'Not set' %><br>
+                            Created By Type: <%= typeof blog.createdBy %><br>
+                            Has Full Name: <%= blog.createdBy && blog.createdBy.fullName ? 'Yes' : 'No' %>
+                        </div> -->
+                    </div>
+
+                    <!-- Sidebar -->
+                    <aside class="col-lg-4">
+                        <div class="card shadow-sm border-0 mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">👤 Author</h5>
+                                <p class="card-text">
+                                    <%= blog.createdBy && blog.createdBy.fullName ? blog.createdBy.fullName
+                                        : "Anonymous" %>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body">
+                                <h5 class="card-title">📂 Category</h5>
+                                <p class="card-text">
+                                    <%= blog.Category || "Uncategorized" %>
+                                </p>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </main>
+            <!-- Footer -->
+            <footer class="text-center py-3 mt-5 border-top">
+                <small>© <%= new Date().getFullYear() %> Blogify. All rights reserved.</small>
+            </footer>
+
+            <!-- Scripts -->
+            <%- include('./partials/script') %>
+    </body>
+
+</html>

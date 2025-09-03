@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('./partials/head') %>
+  <head>
+    <title>Blogging Website | Blogify</title>
+  </head>
+
+  <body class="bg-light">
+    <!-- Navbar -->
+    <%- include('./partials/nav') %>
+
+    <!-- Hero Section -->
+    <header class="text-center py-5 bg-primary text-white shadow-sm">
+      <h1 class="display-4 fw-bold">Welcome to <span class="text-warning">Blogify</span></h1>
+      <p class="lead">Your one-stop solution for all blogging needs 🚀</p>
+    </header>
+
+    <!-- Latest Blogs -->
+    <section class="container my-5">
+      <h2 class="text-center mb-4 fw-semibold">✨ Latest Blogs</h2>
+
+      <% if (blogs && blogs.length > 0) { %>
+        <div class="row g-4">
+          <% blogs.forEach(blog => { %>
+            <div class="col-md-4 d-flex align-items-stretch">
+              <div class="card min-w-50 shadow-sm border-0 h-100" style="min-width: 250px;">
+                <img src="<%= blog.CoverImageUrl %>" class="card-img-top" alt="<%= blog.Title %>" style="height: 200px; object-fit: cover;">
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title text-truncate"><%= blog.Title %></h5>
+                  <p class="card-text text-muted flex-grow-1"><%= blog.Description.substring(0, 120) %>...</p>
+                  <a href="/blog/<%= blog.id %>" class="btn btn-outline-primary mt-auto">Read More</a>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } else { %>
+        <p class="text-center text-muted">No blogs available at the moment. Be the first to <a href="/create">create one</a>! ✍️</p>
+      <% } %>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center py-3 mt-5 border-top">
+      <small>© <%= new Date().getFullYear() %> Blogify. All rights reserved.</small>
+    </footer>
+
+    <!-- Scripts -->
+    <%- include('./partials/script') %>
+  </body>
+</html>
