@@ -26,7 +26,7 @@ router.post('/signup', async (req, res) => {
 });
 
 router.get('/signout', (req, res) => {
-  res.clearCookie("token").redirect('/user/signin');
+  res.clearCookie("token");
 });
 
 router.post('/signin', async (req, res) => {

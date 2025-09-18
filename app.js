@@ -1,4 +1,3 @@
-require('dotenv').config();
 
 
 const express = require('express')
@@ -8,9 +7,12 @@ const userRouter = require('./routes/user');
 const BlogRouter = require('./routes/blog');
 const { checkforAuthentication } = require('./middlewares/authentication');
 const cookieParser = require("cookie-parser");
-const Blogs = require('./models/Blog');
+const Blogs = require('./models/Blog')
+;
+const dotenv = require('dotenv');
+dotenv.config();
 
-// mongoose.connect('mongodb://localhost:27017/blogify')
+
 mongoose.connect(process.env.MONGO_URL)
   .then(() => {
     console.log("Connected to MongoDB")
@@ -51,5 +53,5 @@ app.use('/user', userRouter)
 app.use('/blog', BlogRouter)
 
 app.listen(port, () => {
-  console.log(`Example app listening on port ${port}, check : http://localhost:3000/`)
+  console.log(`Example app listening on port ${port}, check : http://localhost:${port}/`)
 })

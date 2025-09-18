@@ -1,50 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
-  <%- include('./partials/head') %>
+<%- include('./partials/head') %>
+
   <head>
     <title>Blogging Website | Blogify</title>
+    <link rel="shortcut icon" href="/public/images/f.ico" type="image/x-icon">
   </head>
 
   <body class="bg-light">
     <!-- Navbar -->
     <%- include('./partials/nav') %>
 
-    <!-- Hero Section -->
+      <!-- Hero Section
     <header class="text-center py-5 bg-primary text-white shadow-sm">
       <h1 class="display-4 fw-bold">Welcome to <span class="text-warning">Blogify</span></h1>
       <p class="lead">Your one-stop solution for all blogging needs 🚀</p>
-    </header>
+    </header> -->
 
-    <!-- Latest Blogs -->
-    <section class="container my-5">
-      <h2 class="text-center mb-4 fw-semibold">✨ Latest Blogs</h2>
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="container text-center">
+          <h1 class="display-4 fw-bold">Share Your Story with the World</h1>
+          <p class="lead">Blogify helps you create, publish and share your ideas with a global audience.</p>
+          <% if (!locals.user) { %>
+            <div class="mt-4">
+              <a href="/user/signup" class="btn btn-light btn-lg me-2">Get Started</a>
+              <a href="/user/signin" class="btn btn-outline-light btn-lg">Sign In</a>
+            </div>
+            <% } else { %>
+              <div class="mt-4">
+                <a href="/Blog/add-Blog" class="btn btn-light btn-lg">
+                  <i class="fas fa-plus me-1"></i>Create New Post
+                </a>
+              </div>
+              <% } %>
+        </div>
+      </div>
 
-      <% if (blogs && blogs.length > 0) { %>
-        <div class="row g-4">
-          <% blogs.forEach(blog => { %>
-            <div class="col-md-4 d-flex align-items-stretch">
-              <div class="card min-w-50 shadow-sm border-0 h-100" style="min-width: 250px;">
-                <img src="<%= blog.CoverImageUrl %>" class="card-img-top" alt="<%= blog.Title %>" style="height: 200px; object-fit: cover;">
-                <div class="card-body d-flex flex-column">
-                  <h5 class="card-title text-truncate"><%= blog.Title %></h5>
-                  <p class="card-text text-muted flex-grow-1"><%= blog.Description.substring(0, 120) %>...</p>
-                  <a href="/blog/<%= blog.id %>" class="btn btn-outline-primary mt-auto">Read More</a>
+      <!-- Latest Blogs -->
+      <section class="container my-5">
+        <h2 class="text-center mb-4 fw-semibold">✨ Latest Blogs</h2>
+
+        <% if (blogs && blogs.length> 0) { %>
+          <div class="row g-4">
+            <% blogs.forEach(blog=> { %>
+              <div class="col-md-4 d-flex align-items-stretch">
+                <div class="card min-w-50 shadow-sm border-0 h-100" style="min-width: 250px;">
+                  <img src="<%= blog.CoverImageUrl %>" class="card-img-top" alt="<%= blog.Title %>"
+                    style="height: 200px; object-fit: cover;">
+                  <div class="card-body d-flex flex-column">
+                    <h5 class="card-title text-truncate">
+                      <%= blog.Title %>
+                    </h5>
+                    <p class="card-text text-muted flex-grow-1">
+                      <%= blog.Description.substring(0, 120) %>...
+                    </p>
+                    <a href="/blog/<%= blog.id %>" class="btn btn-outline-primary mt-auto">Read More</a>
+                  </div>
                 </div>
               </div>
+              <% }) %>
+          </div>
+          <% } else { %>
+            <p class="text-center text-muted">No blogs available at the moment. Be the first to <a href="/create">create
+                one</a>! ✍️</p>
+            <% } %>
+      </section>
+
+      <!-- Features Section -->
+
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-edit"></i>
+              </div>
+              <h3>Easy Writing</h3>
+              <p>Create beautifully formatted blog posts with our intuitive editor.</p>
             </div>
-          <% }) %>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <h3>Analytics</h3>
+              <p>Track your blog's performance with detailed analytics and insights.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <h3>Community</h3>
+              <p>Connect with other bloggers and grow your audience.</p>
+            </div>
+          </div>
         </div>
-      <% } else { %>
-        <p class="text-center text-muted">No blogs available at the moment. Be the first to <a href="/create">create one</a>! ✍️</p>
-      <% } %>
-    </section>
 
-    <!-- Footer -->
-    <footer class="text-center py-3 mt-5 border-top">
-      <small>© <%= new Date().getFullYear() %> Blogify. All rights reserved.</small>
-    </footer>
+        <!-- Footer -->
+        <footer class="text-center py-3 mt-5 border-top">
+          <small>© <%= new Date().getFullYear() %> Blogify. All rights reserved.</small>
+        </footer>
 
-    <!-- Scripts -->
-    <%- include('./partials/script') %>
+        <!-- Scripts -->
+        <%- include('./partials/script') %>
   </body>
+
 </html>
